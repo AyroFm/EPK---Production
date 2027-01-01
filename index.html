@@ -31,12 +31,46 @@ a.row:hover{padding-left:16px}
 canvas{width:100%;height:36vh;display:block;touch-action:pan-y}
 nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:32px}
 p+p,.big+.big{margin-top:24px}
-@media(max-width:760px){.wrap{display:block}.stage{height:52vh;height:52svh}section{min-height:48vh;min-height:48svh;padding-block:40px}canvas{height:18vh}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:4px;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);z-index:10}
+.tick{overflow:hidden;white-space:nowrap;border-block:1px solid;padding:10px 0;font-size:clamp(1.8rem,5vw,3.5rem);font-weight:900;font-stretch:70%}
+.tick div{display:inline-block;animation:run 18s linear infinite}
+.tick.alt{background:var(--ink);color:var(--bg)}.tick.alt div{animation-direction:reverse}
+@keyframes run{to{transform:translateX(-50%)}}
+.stage img:nth-child(2){clip-path:inset(0 100% 0 0)}.stage img:nth-child(3){clip-path:circle(0 at 50% 50%)}.stage img:nth-child(4){clip-path:polygon(0 0,0 0,0 100%,0 100%)}
+.stage img:nth-child(2).on{clip-path:inset(0)}.stage img:nth-child(3).on{clip-path:circle(150% at 50% 50%)}.stage img:nth-child(4).on{clip-path:polygon(0 0,200% 0,100% 100%,0 100%)}
+.js section>*{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1),padding .2s}
+.js section>.row,.js section>blockquote:nth-of-type(odd){transform:translateX(60px)}.js section>blockquote:nth-of-type(even){transform:translateX(-60px)}
+.js section.in>*{opacity:1;transform:none}
+.js section>:nth-child(2){transition-delay:.1s}.js section>:nth-child(3){transition-delay:.2s}.js section>:nth-child(4){transition-delay:.3s}
+#shows .row span:first-child{font-size:1.6rem;font-weight:900;font-stretch:70%}
+nav a{display:inline-block;border:1px solid;border-radius:99px;padding:10px 18px;text-decoration:none;transition:background .2s,color .2s}
+nav a:hover,nav a:active{background:var(--ink);color:var(--bg)}
+.row:active{opacity:.6}main{overflow-x:clip;min-width:0}
+@media(max-width:760px){html{scroll-padding-top:calc(52svh + env(safe-area-inset-top,0px))}h2{font-size:clamp(3rem,17vw,5rem)}section{padding-inline:max(20px,env(safe-area-inset-left,0px))}.dots button{height:12px;width:48px}.wrap{display:block}.stage{height:52vh;height:52svh}section{min-height:48vh;min-height:48svh;padding-block:40px}canvas{height:18vh}}
+@media(prefers-reduced-motion:reduce){.tick div{animation:none!important}*{transition:none!important;scroll-behavior:auto!important}}
 blockquote{margin-top:32px}blockquote p+p{margin-top:8px}
+.home{height:100vh;height:100svh;position:relative;overflow:hidden;background:#050508;color:#f4f2ff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:28px 16px 32px;text-align:center}
+.home::before{content:"";position:absolute;width:130vmin;height:130vmin;left:50%;top:50%;margin:-65vmin;border-radius:50%;background:conic-gradient(#3a6fd855,#ff9ad233,#f98a1d22,#3a6fd855);filter:blur(70px);animation:spin 16s linear infinite}
+.home>*{position:relative}
+.home h1{font:900 clamp(2rem,9vw,4rem)/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:.35em;padding-left:.35em}
+.mark{width:min(72vw,52vh,520px);perspective:800px}
+.tilt{position:relative;transition:transform .2s}
+.float{position:relative;animation:float 6s ease-in-out infinite}
+.mark img{display:block;width:100%}
+.shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#fff 50%,transparent 60%) 150% 0/300% 100% no-repeat;-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat;mix-blend-mode:overlay;animation:shine 4.5s ease-in-out infinite}
+.home nav{justify-content:center;margin:0}
+.home nav a:hover,.home nav a:active{background:#f4f2ff;color:#050508}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes shine{55%,100%{background-position:-50% 0}}
+@media(prefers-reduced-motion:reduce){.home::before,.float,.shine{animation:none}}
 </style>
 </head>
 <body>
+<div class="bar"></div>
+<header class="home" id="top"><h1>AYRØ</h1>
+<div class="mark"><div class="tilt"><div class="float"><img src="img/logo.png" alt="AYRØ logo"><span class="shine"></span></div></div></div>
+<nav><a href="#music">Music</a><a href="#video">Video</a><a href="#shows">Shows</a><a href="#contact">Book</a><a href="https://www.instagram.com/ayro.fm/" target="_blank" rel="noopener">Instagram</a></nav></header>
 <div class="wrap">
 <div class="stage">
 <img class="on" src="img/dj.jpg" alt="AYRØ mixing at the decks beside a neon Perreo sign" style="object-position:50% 25%">
@@ -48,9 +82,11 @@ blockquote{margin-top:32px}blockquote p+p{margin-top:8px}
 <main>
 <section data-p="0"><canvas id="c" role="img" aria-label="AYRØ"></canvas><p class="big">AYRØ is an artist blending underground EDM with the Latin roots of South America. Born in Peru, based in Miami.</p>
 <nav><a href="#music">Music</a><a href="#video">Video</a><a href="#shows">Shows</a><a href="#contact">Booking</a><a href="https://www.instagram.com/ayro.fm/" target="_blank" rel="noopener">Instagram</a></nav></section>
+<div class="tick" aria-hidden="true"><div>AYRØ · UNDERGROUND EDM ✦ AYRØ · UNDERGROUND EDM ✦ AYRØ · UNDERGROUND EDM ✦ AYRØ · UNDERGROUND EDM ✦ AYRØ · UNDERGROUND EDM ✦ AYRØ · UNDERGROUND EDM ✦ AYRØ · UNDERGROUND EDM ✦ AYRØ · UNDERGROUND EDM ✦ </div></div>
 <section data-p="1" id="music"><h2>Music</h2><a class="row" href="#music"><span>Latest mix title</span><span>Listen</span></a><a class="row" href="#music"><span>Second mix title</span><span>Listen</span></a><a class="row" href="#music"><span>Third mix title</span><span>Listen</span></a></section>
 <section data-p="2" id="video"><h2>Video</h2><video controls playsinline preload="metadata" poster="img/poster.jpg" src="img/live.mp4" aria-label="AYRØ playing a live set" style="width:100%;aspect-ratio:16/9"></video></section>
 <section data-p="3" id="press"><h2>Press</h2><p>Words AYRØ moves by</p><blockquote><p class="big">“This is now the new normal. Now everybody is on the same playing field. Great music is just great music in any language, in any part of the world.”</p><p>— Tainy, Billboard</p></blockquote><blockquote><p class="big">“Success is something you attract, not something that you try to chase or catch.”</p><p>— Skrillex, 2024 Grammy Awards</p></blockquote></section>
+<div class="tick alt" aria-hidden="true"><div>PERU · MIAMI ✦ PERU · MIAMI ✦ PERU · MIAMI ✦ PERU · MIAMI ✦ PERU · MIAMI ✦ PERU · MIAMI ✦ PERU · MIAMI ✦ PERU · MIAMI ✦ </div></div>
 <section data-p="0" id="shows"><h2>Shows</h2><div class="row"><span>01/01/2027</span><span>Quimika, Atlanta</span></div><div class="row"><span>TBA</span><span>BluNightClub, SC</span></div></section>
 <section data-p="1" id="contact"><h2>Book AYRØ</h2><p class="big"><a href="mailto:sotelo.wav@gmail.com">sotelo.wav@gmail.com</a></p><p><a href="https://www.instagram.com/ayro.fm/" target="_blank" rel="noopener">Instagram @ayro.fm</a></p></section>
 </main>
@@ -106,7 +142,18 @@ c.onpointermove=e=>{px=e.offsetX;py=e.offsetY};
 c.onpointerleave=()=>{px=py=-999};
 const start=()=>{size();draw(0)};
 document.fonts.load('900 100px Archivo').then(start,start);
-addEventListener('resize',()=>{if(mask){size();if(still)draw(0)}});
+addEventListener('resize',()=>{if(mask&&c.clientWidth!==w){size();if(still)draw(0)}});
+document.documentElement.classList.add('js');
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1});
+document.querySelectorAll('section').forEach(el=>rv.observe(el));
+const bar=document.querySelector('.bar');
+addEventListener('scroll',()=>{bar.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`},{passive:true});
+const stage=document.querySelector('.stage');let tx=null;
+stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40){hero=false;show((cur+(d<0?1:3))%4)}},{passive:true});
+const tilt=document.querySelector('.tilt'),home=document.querySelector('.home');
+if(!still){home.addEventListener('pointermove',e=>{tilt.style.transform=`rotateY(${(e.clientX/innerWidth-.5)*30}deg) rotateX(${(.5-e.clientY/innerHeight)*24}deg)`});
+home.addEventListener('pointerleave',()=>{tilt.style.transform=''});}
 </script>
 </body>
 </html>
